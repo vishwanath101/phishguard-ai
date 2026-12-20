@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard AI | Cybersecurity Protection</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">🛡️</span>
+            <h2>PhishGuard <span>AI</span></h2>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#scanners">Scanners</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <a href="#scanners" class="nav-button">Get Protected</a>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                <span class="status-dot"></span>
+                AI-Powered Cybersecurity Protection
+            </div>
+
+            <h1>
+                Stay Safe From
+                <span>Digital Threats</span>
+            </h1>
+
+            <p>
+                Protect yourself from phishing attacks and online fraud.
+                Analyze suspicious URLs, QR codes, SMS and emails
+                using intelligent threat detection.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#scanners" class="primary-button">
+                    Start Scanning →
+                </a>
+
+                <a href="#about" class="secondary-button">
+                    Learn More
+                </a>
+            </div>
+
+            <div class="hero-features">
+                <span>✓ Smart Detection</span>
+                <span>✓ Multi-Channel Protection</span>
+                <span>✓ Instant Analysis</span>
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="shield-circle">
+                <div class="shield">🛡️</div>
+            </div>
+
+            <div class="floating-card card-one">
+                <span>🔒</span>
+                <div>
+                    <strong>Security Active</strong>
+                    <small>Your digital safety matters</small>
+                </div>
+            </div>
+
+            <div class="floating-card card-two">
+                <span>🤖</span>
+                <div>
+                    <strong>AI Detection</strong>
+                    <small>Intelligent threat analysis</small>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCANNER SECTION -->
+
+    <section class="scanner-section" id="scanners">
+
+        <div class="section-heading">
+
+            <span class="section-tag">OUR SECURITY TOOLS</span>
+
+            <h2>Choose What You Want to <span>Scan</span></h2>
+
+            <p>
+                Select a scanner to analyze suspicious digital content
+                and identify potential security threats.
+            </p>
+
+        </div>
+
+
+        <div class="scanner-grid">
+
+            <!-- URL SCANNER -->
+
+            <div class="scanner-card">
+                <section class="url-scanner-section" id="url-scanner">
+    <div class="scanner-container">
+        <span class="section-tag">URL SECURITY CHECK</span>
+        <h2>Check Whether a Link Is Safe</h2>
+        <p>Paste a suspicious URL below to analyze its potential risk.</p>
+
+        <div class="url-input-box">
+            <input
+                type="url"
+                id="urlInput"
+                placeholder="https://example.com"
+            >
+            <button id="scanUrlBtn">Scan URL</button>
+        </div>
+
+        <div id="urlResult" class="url-result"></div>
+    </div>
+</section>
+
+                <div class="scanner-icon url-icon">🔗</div>
+
+                <h3>URL Scanner</h3>
+
+                <p>
+                    Analyze website links and identify potentially
+                    malicious or phishing URLs.
+                </p>
+
+                <a href="#url-scanner" class="scanner-link">
+                    Scan URL →
+                </a>
+
+            </div>
+
+
+            <!-- QR SCANNER -->
+
+            <div class="scanner-card">
+
+                <div class="scanner-icon qr-icon">▦</div>
+
+                <h3>QR Code Scanner</h3>
+
+                <p>
+                    Upload a QR code image and inspect its
+                    destination for suspicious links.
+                </p>
+
+                <a href="#qr-scanner" class="scanner-link">
+                    Scan QR Code →
+                </a>
+
+            </div>
+
+
+            <!-- SMS SCANNER -->
+
+            <div class="scanner-card">
+                <!-- SMS Scanner Section -->
+<section class="url-scanner-section" id="sms-scanner">
+
+    <div class="scanner-container">
+
+        <span class="section-tag">SMS SECURITY CHECK</span>
+
+        <h2>Detect SMS Scams</h2>
+
+        <p>
+            Paste a suspicious text message below
+            to analyze potential scams and fraud.
+        </p>
+
+        <div class="sms-input-box">
+
+            <textarea
+                id="smsInput"
+                placeholder="Paste your SMS message here..."
+                rows="5">
+            </textarea>
+
+            <button id="scanSmsBtn">
+                Scan SMS
+            </button>
+
+        </div>
+
+        <div id="smsResult" class="url-result"></div>
+
+    </div>
+
+</section>
+
+                <div class="scanner-icon sms-icon">💬</div>
+
+                <h3>SMS Scanner</h3>
+
+                <p>
+                    Analyze suspicious messages and detect
+                    possible scam or phishing attempts.
+                </p>
+
+                <a href="#sms-scanner" class="scanner-link">
+                    Scan SMS →
+                </a>
+
+            </div>
+
+
+            <!-- EMAIL SCANNER -->
+
+            <div class="scanner-card">
+                <!-- Email Scanner Section -->
+<section class="url-scanner-section" id="email-scanner">
+
+    <div class="scanner-container">
+
+        <span class="section-tag">EMAIL SECURITY CHECK</span>
+
+        <h2>Detect Email Scams</h2>
+
+        <p>
+            Analyze suspicious emails to identify potential
+            phishing attempts and fraudulent messages.
+        </p>
+
+        <div class="email-input-box">
+
+            <input
+                type="email"
+                id="emailSender"
+                placeholder="Sender email address"
+            >
+
+            <input
+                type="text"
+                id="emailSubject"
+                placeholder="Email subject"
+            >
+
+            <textarea
+                id="emailBody"
+                placeholder="Paste email content here..."
+                rows="6">
+            </textarea>
+
+            <button id="scanEmailBtn">
+                Scan Email
+            </button>
+
+        </div>
+
+        <div id="emailResult" class="url-result"></div>
+
+    </div>
+
+</section>
+
+                <div class="scanner-icon email-icon">✉️</div>
+
+                <h3>Email Scanner</h3>
+
+                <p>
+                    Examine suspicious emails and identify
+                    potential phishing indicators.
+                </p>
+
+                <a href="#email-scanner" class="scanner-link">
+                    Scan Email →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+    <!-- QR Code Scanner -->
+<section class="url-scanner-section" id="qr-scanner">
+
+    <div class="scanner-container">
+
+        <span class="section-tag">QR CODE SECURITY CHECK</span>
+
+        <h2>Scan QR Codes for Scams</h2>
+
+        <p>Upload a QR code image to check its content for potential threats.</p>
+
+        <div class="qr-input-box">
+
+            <input
+                type="file"
+                id="qrImage"
+                accept="image/png, image/jpeg, image/webp"
+            >
+
+            <button id="scanQrBtn">Scan QR Code</button>
+
+        </div>
+
+        <div id="qrResult" class="url-result"></div>
+
+    </div>
+
+</section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about-section" id="about">
+
+        <div class="about-content">
+
+            <span class="section-tag">ABOUT PHISHGUARD AI</span>
+
+            <h2>Your Digital Safety Is Our <span>Priority</span></h2>
+
+            <p>
+                PhishGuard AI is an intelligent multi-channel
+                phishing and fraud detection system designed
+                to help users identify suspicious digital content.
+            </p>
+
+            <p>
+                By combining machine learning techniques,
+                text analysis and QR code processing,
+                our system helps users make safer decisions online.
+            </p>
+
+        </div>
+
+        <div class="about-points">
+
+            <div class="about-point">
+                <span>01</span>
+                <div>
+                    <h3>Intelligent Analysis</h3>
+                    <p>Analyze digital content using intelligent detection techniques.</p>
+                </div>
+            </div>
+
+            <div class="about-point">
+                <span>02</span>
+                <div>
+                    <h3>Multiple Scanners</h3>
+                    <p>Check URLs, QR codes, SMS and emails in one place.</p>
+                </div>
+            </div>
+
+            <div class="about-point">
+                <span>03</span>
+                <div>
+                    <h3>Security Awareness</h3>
+                    <p>Understand potential threats and receive safety recommendations.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-logo">
+            🛡️ PhishGuard AI
+        </div>
+
+        <p>
+            AI-Based Multi-Channel Phishing and Fraud Detection System.
+        </p>
+
+        <p class="copyright">
+            © 2026 PhishGuard AI. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

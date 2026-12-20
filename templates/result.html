@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scan Report | PhishGuard AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #080d1a;
+            color: white;
+            padding-bottom: 40px;
+        }
+
+        .navbar {
+            padding: 22px 7%;
+            background: #111a2e;
+            border-bottom: 1px solid #263653;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #55a0ff;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .report-card {
+            background: #111a2e;
+            border: 1px solid #263653;
+            border-radius: 15px;
+            padding: 35px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #aab5c8;
+            margin-bottom: 30px;
+        }
+
+        .status {
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .high {
+            background: #401d28;
+            border: 1px solid #ff6565;
+        }
+
+        .medium {
+            background: #40351c;
+            border: 1px solid #ffbd4a;
+        }
+
+        .low {
+            background: #153b30;
+            border: 1px solid #39d98a;
+        }
+
+        .status h2 {
+            margin-bottom: 10px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .detail-box {
+            background: #080d1a;
+            padding: 20px;
+            border-radius: 9px;
+        }
+
+        .detail-box p {
+            color: #aab5c8;
+            margin-bottom: 10px;
+        }
+
+        .detail-box h3 {
+            color: #55a0ff;
+        }
+
+        .content-box {
+            background: #080d1a;
+            padding: 20px;
+            border-radius: 9px;
+            margin-bottom: 25px;
+            overflow-wrap: anywhere;
+        }
+
+        .content-box h3,
+        .reasons h3 {
+            margin-bottom: 15px;
+        }
+
+        .content-box p {
+            color: #c5cede;
+            line-height: 1.6;
+        }
+
+        .reasons ul {
+            padding-left: 22px;
+        }
+
+        .reasons li {
+            color: #c5cede;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .buttons a {
+            padding: 13px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+            color: white;
+            background: #2675ff;
+        }
+
+        .buttons a.secondary {
+            background: #263653;
+        }
+
+        @media(max-width: 600px) {
+            .report-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">PhishGuard AI</div>
+    </nav>
+
+    <main class="container">
+
+        <div class="report-card">
+
+            <h1>Security Scan Report</h1>
+
+            <p class="subtitle">
+                Your scan analysis and security assessment.
+            </p>
+
+            {% set risk = scan.risk|lower %}
+
+            <div class="status
+                {% if 'high' in risk %}
+                    high
+                {% elif 'medium' in risk or 'review' in risk %}
+                    medium
+                {% elif 'low' in risk %}
+                    low
+                {% endif %}
+            ">
+
+                <h2>{{ scan.result }}</h2>
+                <p>Risk Level: {{ scan.risk }}</p>
+
+            </div>
+
+            <div class="details">
+
+                <div class="detail-box">
+                    <p>Scan Type</p>
+                    <h3>{{ scan.scan_type }}</h3>
+                </div>
+
+                <div class="detail-box">
+                    <p>Risk Level</p>
+                    <h3>{{ scan.risk }}</h3>
+                </div>
+
+                <div class="detail-box">
+                    <p>Detection Score</p>
+                    <h3>{{ scan.score }}</h3>
+                </div>
+
+            </div>
+
+            <div class="content-box">
+
+                <h3>Scanned Content</h3>
+
+                <p>{{ scan.scanned_content }}</p>
+
+            </div>
+
+            <div class="reasons">
+
+                <h3>Detection Reasons</h3>
+
+                <ul>
+                    {% for reason in scan.reasons %}
+                        <li>{{ reason }}</li>
+                    {% else %}
+                        <li>No specific warning signs were identified.</li>
+                    {% endfor %}
+                </ul>
+
+            </div>
+
+            <div class="buttons">
+
+                <a href="/dashboard">Dashboard</a>
+
+                <a href="/history" class="secondary">
+                    Scan History
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

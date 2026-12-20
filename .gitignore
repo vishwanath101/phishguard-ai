@@ -1,0 +1,25 @@
+venv/
+__pycache__/
+*.pyc
+.env
+*.db
+instance/
+.pytest_cache/
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Environment and database
+.env
+*.db
+instance/
+
+# Training datasets
+database/*.csv
+
+# Original large model
+models/url_model.pkl
+
+# Temporary files
+.pytest_cache/

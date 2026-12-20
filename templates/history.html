@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan History | PhishGuard AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #080d1a;
+            color: white;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 7%;
+            background: #111a2e;
+            border-bottom: 1px solid #263653;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #55a0ff;
+        }
+
+        .back {
+            color: #55a0ff;
+            text-decoration: none;
+        }
+
+        .container {
+            padding: 40px 7%;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #aab5c8;
+            margin-bottom: 30px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: #111a2e;
+            border: 1px solid #263653;
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 18px;
+            text-align: left;
+            border-bottom: 1px solid #263653;
+        }
+
+        th {
+            color: #55a0ff;
+            background: #17243b;
+        }
+
+        td {
+            color: #d5dbea;
+        }
+
+        .risk {
+            font-weight: bold;
+        }
+
+        .high {
+            color: #ff6565;
+        }
+
+        .medium {
+            color: #ffbd4a;
+        }
+
+        .low {
+            color: #39d98a;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #aab5c8;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 30px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">PhishGuard AI</div>
+        <a href="/dashboard" class="back">← Dashboard</a>
+    </nav>
+
+    <main class="container">
+
+        <h1>Scan History</h1>
+
+        <p class="subtitle">
+            View your previous security scans and detection results.
+        </p>
+
+        {% if scans %}
+
+        <div class="table-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Scan Type</th>
+                        <th>Scanned Content</th>
+                        <th>Result</th>
+                        <th>Risk Level</th>
+                        <th>Score</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for scan in scans %}
+
+                    <tr>
+                        <td>{{ scan["scan_type"] }}</td>
+
+                        <td>
+                            {{ scan["scanned_content"][:60] }}
+                        </td>
+
+                        <td>{{ scan["result"] }}</td>
+
+                        <td class="risk
+                            {% if scan['risk'] == 'High Risk' %}
+                                high
+                            {% elif scan['risk'] == 'Medium Risk' %}
+                                medium
+                            {% else %}
+                                low
+                            {% endif %}
+                        ">
+                            {{ scan["risk"] }}
+                        </td>
+
+                        <td>{{ scan["score"] }}</td>
+
+                        <td>{{ scan["created_at"] }}</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+            <h3>No scan history available.</h3>
+            <p>Your completed scans will appear here.</p>
+        </div>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>
