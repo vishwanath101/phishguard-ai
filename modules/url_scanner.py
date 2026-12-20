@@ -8,7 +8,7 @@ from modules.url_features import extract_features
 
 
 # Load trained ML model
-model_data = joblib.load("models/url_model.pkl")
+
 model_data = joblib.load("models/url_model_compressed.pkl")
 
 model = model_data["model"]
